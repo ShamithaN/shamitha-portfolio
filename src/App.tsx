@@ -1,6 +1,15 @@
 import { lazy, Suspense } from "react";
-import { ArrowDown, ArrowDownRight, ArrowUpRight, Github, MapPin } from "lucide-react";
-import { profile, projects, toolkit } from "./data";
+import {
+  ArrowDown,
+  ArrowDownRight,
+  ArrowUpRight,
+  Boxes,
+  Code2,
+  FolderGit2,
+  MapPin,
+  Moon,
+} from "lucide-react";
+import { profile, projects, skillGroups } from "./data";
 
 const Scene = lazy(() => import("./Scene"));
 
@@ -9,6 +18,7 @@ function App() {
     <main>
       <section className="hero" id="top">
         <div className="hero__grain" aria-hidden="true" />
+        <div className="hero-monogram" aria-hidden="true">SN</div>
         <header className="site-header page-wrap">
           <a className="wordmark" href="#top" aria-label="Shamitha Nimantha, home">
             SN<span>.</span>
@@ -18,38 +28,44 @@ function App() {
             <a href="#projects">Projects</a>
             <a href="#contact">Contact</a>
           </nav>
-          <a
-            className="header-link"
-            href={profile.github}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Visit Shamitha's GitHub profile"
-          >
-            <Github size={17} strokeWidth={1.8} />
-            <span>GITHUB</span>
-            <ArrowUpRight size={14} />
-          </a>
+          <div className="header-actions">
+            <a className="header-cta" href="#contact">Hire Me</a>
+            <a
+              className="header-link"
+              href={profile.github}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Visit Shamitha's GitHub profile"
+            >
+              <Code2 size={17} strokeWidth={1.8} />
+              <span>GITHUB</span>
+              <ArrowUpRight size={14} />
+            </a>
+            <button className="theme-button" type="button" aria-label="Dark theme">
+              <Moon size={17} />
+            </button>
+          </div>
         </header>
 
         <div className="hero__content page-wrap">
           <div className="hero__copy">
             <div className="eyebrow">
               <span className="status-dot" />
-              {profile.role} <span className="eyebrow__divider">/</span>{" "}
+              {profile.availability} <span className="eyebrow__divider">/</span>{" "}
               <MapPin size={13} /> {profile.location}
             </div>
+            <p className="hero__greeting">Hi, I’m</p>
             <h1>
-              Thoughtful
+              Shamitha
               <br />
-              software,
-              <br />
-              <span>with a little</span>
-              <br />
-              more <em>dimension.</em>
+              <span>Nimantha</span>
             </h1>
+            <p className="hero__role-line">
+              I’m a <strong>{profile.role}</strong>
+            </p>
             <p className="hero__intro">
-              I’m {profile.name}. I build digital experiences with curiosity,
-              care, and a love for how things work.
+              I build {profile.focus.toLowerCase()} with curiosity, care, and a
+              love for how things work.
             </p>
             <div className="hero__actions">
               <a className="button button--lime" href="#projects">
@@ -77,98 +93,134 @@ function App() {
             <span>2025 — 26</span>
           </div>
         </div>
+        <aside className="social-rail" aria-label="Social links">
+          <span className="social-rail__index">01</span>
+          <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+            <Code2 size={18} />
+          </a>
+          <a href={projects[0].href} target="_blank" rel="noreferrer" aria-label="Movie Share repository">
+            <FolderGit2 size={18} />
+          </a>
+          <a href={projects[1].href} target="_blank" rel="noreferrer" aria-label="Vehicle dashboard repository">
+            <Boxes size={18} />
+          </a>
+          <span className="social-rail__line" />
+        </aside>
         <a className="scroll-cue" href="#about">
           <span>SCROLL TO EXPLORE</span>
           <ArrowDown size={14} />
         </a>
       </section>
 
-      <section className="intro-section section-wrap" id="about">
-        <div className="section-kicker">
-          <span>01</span>
-          <span>THE PERSON BEHIND THE PIXELS</span>
+      <section className="about-section" id="about">
+        <div className="about-section__header section-wrap">
+          <div className="section-kicker section-kicker--light">
+            <span>01</span>
+            <span>THE PERSON BEHIND THE PIXELS</span>
+          </div>
+          <h2>About <span>me.</span></h2>
         </div>
-        <div className="intro-section__content">
-          <h2>
-            Good software makes the complex feel <span>simple.</span>
-          </h2>
-          <div className="intro-section__aside">
+        <div className="about-grid section-wrap">
+          <div className="about-profile">
+            <div className="about-avatar" aria-hidden="true">
+              <span>SN</span>
+              <small>SOFTWARE<br />ENGINEER</small>
+            </div>
             <p>
-              I’m a software engineer from Sri Lanka, interested in building
-              useful, considered products across web and mobile. I enjoy moving
-              between the details of implementation and the bigger picture of
-              how an experience should feel.
+              I’m a software engineer from {profile.location}, interested in
+              building useful, considered products across {profile.focus.toLowerCase()}.
+              I enjoy moving between implementation details and the bigger
+              picture of how an experience should feel.
             </p>
-            <a
-              className="inline-link"
-              href={profile.github}
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a className="inline-link inline-link--light" href={profile.github} target="_blank" rel="noreferrer">
               More on GitHub <ArrowUpRight size={15} />
             </a>
           </div>
-        </div>
-        <div className="toolkit">
-          <span className="toolkit__label">MY TOOLKIT</span>
-          <div className="toolkit__items">
-            {toolkit.map((item) => (
-              <span className="tool-pill" key={item}>
-                {item}
-              </span>
+          <div className="skills-panel">
+            <h3>Skills</h3>
+            {skillGroups.map((group) => (
+              <div className="skill-group" key={group.name}>
+                <div className="skill-group__heading">
+                  <strong>{group.name}</strong>
+                  <span />
+                </div>
+                <div className="skill-group__items">
+                  {group.items.map((item) => <span key={item}>{item}</span>)}
+                </div>
+              </div>
             ))}
+          </div>
+        </div>
+        <div className="about-timeline section-wrap">
+          <div className="timeline-heading">Project experience</div>
+          <div className="timeline-row">
+            <div className="timeline-year">2025 — 26</div>
+            <div className="timeline-dot" />
+            <div className="timeline-content">
+              <strong>Software Engineer</strong>
+              <span>Selected personal and academic projects</span>
+              <p>Building responsive web and mobile experiences with React, React Native, TypeScript, and modern UI systems.</p>
+            </div>
+          </div>
+          <div className="timeline-row">
+            <div className="timeline-year">NOW</div>
+            <div className="timeline-dot" />
+            <div className="timeline-content">
+              <strong>Continuous learning</strong>
+              <span>Curiosity as a practice</span>
+              <p>Exploring product thinking, 3D interfaces, data dashboards, and better ways to make software feel simple.</p>
+            </div>
           </div>
         </div>
       </section>
 
       <section className="projects-section" id="projects">
         <div className="section-wrap">
-          <div className="projects-heading">
-            <div>
-              <div className="section-kicker section-kicker--light">
-                <span>02</span>
-                <span>SELECTED WORK</span>
-              </div>
-              <h2>
-                A few things
-                <br />
-                I’ve <em>made.</em>
-              </h2>
+          <div className="projects-heading projects-heading--showcase">
+            <div className="section-kicker section-kicker--light">
+              <span>02</span>
+              <span>SELECTED WORK</span>
             </div>
-            <p>
-              A selection of projects and experiments, each one a chance to
-              learn something new and make it useful.
-            </p>
+            <h2>My <em>works.</em></h2>
           </div>
 
-          <div className="project-list">
+          <div className="project-showcase-list">
             {projects.map((project) => (
-              <a
-                className="project-card"
-                href={project.href}
+              <article
+                className={`project-showcase project-showcase--${project.color}`}
                 key={project.name}
-                target="_blank"
-                rel="noreferrer"
               >
-                <div className={`project-card__mark project-card__mark--${project.color}`}>
-                  <span>{project.mark}</span>
-                  <ArrowUpRight size={17} />
-                </div>
-                <div className="project-card__body">
-                  <div className="project-card__meta">
+                <div className="project-showcase__info">
+                  <div className="project-showcase__title-row">
+                    <h3>{project.name}</h3>
                     <span>{project.number}</span>
-                    <span>{project.category}</span>
                   </div>
-                  <h3>{project.name}</h3>
+                  <div className="project-showcase__meta">
+                    <span>{project.category}</span>
+                    <span>Personal project</span>
+                  </div>
                   <p>{project.description}</p>
-                  <div className="project-card__stack">
-                    {project.stack.map((item) => (
-                      <span key={item}>{item}</span>
-                    ))}
+                  <strong className="project-showcase__role">Role: Software Engineer</strong>
+                  <a className="project-showcase__link" href={project.href} target="_blank" rel="noreferrer">
+                    View repository <ArrowUpRight size={15} />
+                  </a>
+                </div>
+                <div className="project-visual" aria-label={`${project.name} project preview`}>
+                  <div className="project-visual__browser">
+                    <div className="project-visual__topbar"><span /><span /><span /></div>
+                    <div className="project-visual__brand">{project.mark} {project.name}</div>
+                    <div className="project-visual__layout">
+                      <div className="project-visual__sidebar" />
+                      <div className="project-visual__screens">
+                        <span /><span /><span /><span />
+                      </div>
+                    </div>
+                    <div className="project-visual__footer">
+                      {project.stack.map((item) => <span key={item}>{item}</span>)}
+                    </div>
                   </div>
                 </div>
-                <ArrowUpRight className="project-card__arrow" size={20} />
-              </a>
+              </article>
             ))}
           </div>
 
@@ -183,31 +235,38 @@ function App() {
         </div>
       </section>
 
-      <section className="contact-section section-wrap" id="contact">
-        <div className="section-kicker">
-          <span>03</span>
-          <span>HAVE SOMETHING IN MIND?</span>
-        </div>
-        <div className="contact-section__content">
-          <h2>
-            Let’s make
-            <br />
-            something <em>matter.</em>
-          </h2>
-          <div className="contact-section__aside">
+      <section className="contact-section contact-section--showcase" id="contact">
+        <div className="contact-showcase section-wrap">
+          <div className="contact-copy">
+            <div className="section-kicker section-kicker--light">
+              <span>03</span>
+              <span>LET’S START A CONVERSATION</span>
+            </div>
+            <h2>Get in <span>Touch</span></h2>
+            <div className="availability-badge"><span /> Open to interesting work</div>
             <p>
-              Open to conversations, collaborations, and interesting ideas.
-              Find me on GitHub and let’s start there.
+              I’m actively open to software engineering opportunities,
+              collaborations, and interesting ideas. Feel free to reach out
+              through the form or connect with my work online.
             </p>
-            <a
-              className="button button--dark"
-              href={profile.github}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Github size={16} /> Say hello on GitHub <ArrowUpRight size={15} />
-            </a>
+            <div className="contact-links">
+              <a href={profile.github} target="_blank" rel="noreferrer"><Code2 size={18} /> GitHub</a>
+              <a href={`${profile.github}?tab=repositories`} target="_blank" rel="noreferrer"><FolderGit2 size={18} /> Repositories</a>
+              <a href="#projects"><Boxes size={18} /> Projects</a>
+              <a href="#about"><ArrowDownRight size={18} /> About me</a>
+            </div>
           </div>
+          <form className="contact-form" onSubmit={(event) => event.preventDefault()}>
+            <h3>Send me a message</h3>
+            <p>Feel free to reach out for collaborations, projects, or just to say hello!</p>
+            <div className="contact-form__row">
+              <label>First Name<input type="text" placeholder="Shamitha" /></label>
+              <label>Last Name<input type="text" placeholder="Nimantha" /></label>
+            </div>
+            <label>Email Address<input type="email" placeholder="you@example.com" /></label>
+            <label>Message<textarea placeholder="Your message here..." rows={5} /></label>
+            <button type="submit">Send Message <ArrowUpRight size={17} /></button>
+          </form>
         </div>
       </section>
 

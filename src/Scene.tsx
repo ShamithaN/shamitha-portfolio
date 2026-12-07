@@ -27,6 +27,7 @@ function OrbitingShapes() {
         Math.sin(orbit) * 0.8,
       );
     }
+
   });
 
   return (
@@ -34,7 +35,7 @@ function OrbitingShapes() {
       <mesh ref={core}>
         <icosahedronGeometry args={[0.93, 5]} />
         <meshStandardMaterial
-          color="#d3ff72"
+          color="#bdea21"
           roughness={0.24}
           metalness={0.62}
           wireframe
@@ -42,7 +43,7 @@ function OrbitingShapes() {
       </mesh>
       <mesh ref={ring} rotation={[1.15, 0.2, 0]}>
         <torusGeometry args={[1.3, 0.012, 8, 120]} />
-        <meshBasicMaterial color="#f4f0e8" transparent opacity={0.62} />
+        <meshBasicMaterial color="#a9d531" transparent opacity={0.38} />
       </mesh>
       <mesh ref={satellite} position={[1.55, 0, 0]}>
         <icosahedronGeometry args={[0.11, 1]} />
