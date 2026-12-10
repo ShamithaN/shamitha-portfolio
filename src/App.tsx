@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useState } from "react";
 import {
   ArrowDown,
   ArrowDownRight,
@@ -8,14 +8,17 @@ import {
   FolderGit2,
   MapPin,
   Moon,
+  Sun,
 } from "lucide-react";
 import { profile, projects, skillGroups } from "./data";
 
 const Scene = lazy(() => import("./Scene"));
 
 function App() {
+  const [isLight, setIsLight] = useState(false);
+
   return (
-    <main>
+    <main className={isLight ? "theme-light" : ""}>
       <section className="hero" id="top">
         <div className="hero__grain" aria-hidden="true" />
         <div className="hero-monogram" aria-hidden="true">SN</div>
@@ -41,8 +44,13 @@ function App() {
               <span>GITHUB</span>
               <ArrowUpRight size={14} />
             </a>
-            <button className="theme-button" type="button" aria-label="Dark theme">
-              <Moon size={17} />
+            <button
+              className="theme-button"
+              type="button"
+              aria-label={isLight ? "Switch to dark theme" : "Switch to light theme"}
+              onClick={() => setIsLight((value) => !value)}
+            >
+              {isLight ? <Sun size={22} /> : <Moon size={22} />}
             </button>
           </div>
         </header>
