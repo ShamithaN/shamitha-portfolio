@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220" fill="none">
+  <defs>
+    <linearGradient id="snDarkGrad1" x1="20" y1="20" x2="230" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ecff3d"/>
+      <stop offset="55%" stop-color="#9fe62c"/>
+      <stop offset="100%" stop-color="#359a47"/>
+    </linearGradient>
+    <linearGradient id="snDarkFold" x1="90" y1="70" x2="170" y2="160" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e6f31"/>
+      <stop offset="100%" stop-color="#8de22b"/>
+    </linearGradient>
+  </defs>
+  <!-- Geometric S ribbon -->
+  <path d="M126 30H54C36 30 24 42 24 58C24 74 36 86 54 86H104C116 86 124 94 124 106C124 118 116 126 104 126H26L14 156H104C132 156 152 136 152 106C152 76 132 58 104 58H62C56 58 52 54 52 49C52 44 56 40 62 40H120L126 30Z" fill="url(#snDarkGrad1)"/>
+  <!-- Overlapping N diagonal & vertical stems -->
+  <path d="M120 190V44L148 30L208 136V30H236V190H206L148 86V190H120Z" fill="url(#snDarkGrad1)"/>
+  <!-- Subtle fold shadow at intersection -->
+  <path d="M120 74L148 86V138L120 124V74Z" fill="url(#snDarkFold)" opacity="0.72"/>
+</svg>

@@ -3,20 +3,54 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("color-scheme");
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.content = stored || "light dark";
+          var isDark =
+            stored === "dark" ||
+            (!stored &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          var d = document.documentElement;
+          d.classList.remove("light", "dark");
+          d.classList.add(isDark ? "dark" : "light");
+        } catch (e) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
+    <title>Shamitha Nimantha — Software Engineer | Portfolio</title>
     <meta
       name="description"
-      content="Shamitha Nimantha is a software engineer building thoughtful digital experiences with modern web and mobile technologies."
+      content="I'm Shamitha Nimantha, a software engineer building thoughtful web and mobile experiences with React, React Native, Expo, TypeScript, and modern UI."
     />
-    <meta name="theme-color" content="#10110f" />
-    <meta property="og:title" content="Shamitha Nimantha — Software Engineer" />
+    <meta name="author" content="Shamitha Nimantha" />
+    <meta
+      property="og:title"
+      content="Shamitha Nimantha — Software Engineer Portfolio"
+    />
     <meta
       property="og:description"
-      content="Thoughtful software, built with curiosity and care."
+      content="Explore my portfolio, projects, and expertise in React, React Native, TypeScript, and web & mobile development."
     />
     <meta property="og:type" content="website" />
-    <title>Shamitha Nimantha — Software Engineer</title>
+    <link
+      id="favicon"
+      rel="icon"
+      type="image/svg+xml"
+      href="./namelogo-dark.svg"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body>
+  <body class="container remove-scrollbar">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
