@@ -77,6 +77,7 @@ export const profile = {
   ],
   availability: "Open to product collaborations",
   location: "Sri Lanka",
+  email: "shamithanimantha@gmail.com",
   github: "https://github.com/ShamithaN",
   bio: "I am a Software Engineer from Sri Lanka focused on building clear, useful digital products. I move between product interface design, cross-platform mobile development, data-rich dashboards, and the architecture that keeps them fast, accessible, and ready to grow.",
 };
@@ -234,6 +235,7 @@ export const skillGroups: SkillGroup[] = [
       { id: "expo", name: "Expo Router", icon: asset("tech/expo.svg") },
       { id: "redux", name: "Redux Toolkit", icon: asset("tech/redux.svg") },
       { id: "flutter", name: "Flutter", icon: asset("tech/flutter.svg") },
+      { id: "dart", name: "Dart", icon: asset("tech/dart.svg") },
     ],
   },
   {
@@ -251,6 +253,7 @@ export const skillGroups: SkillGroup[] = [
       { id: "github", name: "GitHub", icon: asset("tech/github.svg") },
       { id: "vite", name: "Vite", icon: asset("tech/vite.svg") },
       { id: "three", name: "Three.js", icon: asset("tech/threejs.svg") },
+      { id: "vanta", name: "Vanta.js", icon: asset("tech/vanta.svg") },
       { id: "figma", name: "Figma", icon: asset("tech/figma.svg") },
     ],
   },

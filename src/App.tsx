@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CurtainTransition } from "./components/CurtainTransition";
 import { NavBar, SectionId } from "./components/NavBar";
-import { ParticlesCanvas } from "./components/ParticlesCanvas";
+import { VantaNetworkBackground } from "./components/VantaNetworkBackground";
 import { SocialRail } from "./components/SocialRail";
 import { asset, profile } from "./data";
 import { AboutPage } from "./pages/AboutPage";
@@ -174,7 +174,7 @@ function App() {
         className="scroll-progress-bar"
         aria-hidden="true"
       />
-      <ParticlesCanvas theme={theme} />
+      <VantaNetworkBackground theme={theme} />
       <CurtainTransition transitionKey="one-page" />
       <NavBar
         activeSection={activeSection}
@@ -183,7 +183,7 @@ function App() {
         onToggleTheme={handleToggleTheme}
       />
       <main id="main-content" className="main-shell">
-        <HomePage theme={theme} onNavigate={handleNavigate} />
+        <HomePage onNavigate={handleNavigate} />
         <CapabilitiesPage />
         <AboutPage />
         <ProjectsPage />

@@ -85,8 +85,8 @@ export function NavBar({
           )}
           alt={`${profile.shortName} Logo`}
           className="logo-img"
-          width={48}
-          height={41}
+          width={96}
+          height={51}
         />
       </a>
 

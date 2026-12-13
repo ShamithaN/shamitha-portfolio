@@ -139,13 +139,26 @@ svg {
   padding-right: 1rem;
 }
 
-.particles-canvas {
+.vanta-background {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  overflow: hidden;
   pointer-events: none;
   z-index: -10;
+}
+
+.vanta-background canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.vanta-background[data-theme="dark"] canvas {
+  opacity: 0.42;
+}
+
+.vanta-background[data-theme="light"] canvas {
+  opacity: 0.38;
 }
 
 /* Scroll Progress Indicator (Modern Web Guidance) */
@@ -299,7 +312,7 @@ section[id] {
 }
 
 .logo-img {
-  width: 2.65rem;
+  width: 6rem;
   height: auto;
   cursor: pointer;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
@@ -577,7 +590,7 @@ html.dark .social-icon {
   border-right: 2px solid hsl(var(--foreground));
 }
 
-/* Hero Section + 3D Stage */
+/* Hero Section */
 .hero-section {
   position: relative;
   min-height: calc(100svh - 5.5rem);
@@ -595,13 +608,6 @@ html.dark .social-icon {
   grid-template-columns: 1fr;
   gap: 2.5rem;
   align-items: center;
-}
-
-@media (min-width: 960px) {
-  .hero-grid {
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 3rem;
-  }
 }
 
 .hero-foreground {
@@ -736,7 +742,6 @@ html.dark .hero-role-typed {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
-  max-width: 32rem;
   margin-top: 0.25rem;
 }
 
@@ -820,28 +825,7 @@ html.dark .offset-btn__label {
   color: hsl(var(--primary-foreground));
 }
 
-/* Interactive 3D Stage Card */
-.hero-3d-stage {
-  position: relative;
-  border-radius: 1.25rem;
-  border: 1px solid var(--glass-border);
-  background: var(--glass-bg);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  padding: 1rem 1.25rem;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.12);
-  overflow: hidden;
-}
-
-.hero-3d-canvas {
-  width: 100%;
-  height: 290px;
-}
-
 @media (min-width: 768px) {
-  .hero-3d-canvas {
-    height: 360px;
-  }
   .hero-greeting {
     font-size: 2.65rem;
   }
@@ -851,45 +835,6 @@ html.dark .offset-btn__label {
   .hero-role-row {
     font-size: 1.4rem;
   }
-}
-
-.hero-3d-badge,
-.hero-3d-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  color: hsl(var(--muted-foreground));
-}
-
-.hero-3d-badge {
-  justify-content: flex-start;
-  gap: 0.5rem;
-}
-
-.hero-3d-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 9999px;
-  background: hsl(var(--primary));
-}
-
-.hero-watermark {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  opacity: 0.12;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.hero-watermark img {
-  width: min(72vw, 440px);
-  height: auto;
 }
 
 @keyframes fadeSlideUp {
@@ -2108,7 +2053,7 @@ html.dark .submit-glow-btn {
 }
 
 .hero-intro {
-  max-width: 42rem;
+  width: 100%;
 }
 
 .hero-name {
@@ -2118,7 +2063,7 @@ html.dark .submit-glow-btn {
 }
 
 .hero-summary {
-  max-width: 38rem;
+  width: 100%;
   font-size: 1.05rem;
 }
 
@@ -2149,11 +2094,6 @@ html.dark .submit-glow-btn {
   border-radius: 9999px;
   background: hsl(var(--primary));
   box-shadow: 0 0 0 5px hsl(var(--primary) / 0.1);
-}
-
-.hero-3d-stage {
-  border-radius: 1.75rem;
-  box-shadow: 0 28px 80px hsl(var(--secondary) / 0.16);
 }
 
 .capabilities-section {
@@ -2283,7 +2223,7 @@ html.dark .submit-glow-btn {
 }
 
 .capability-card__description {
-  max-width: 32rem;
+  width: 100%;
   margin: 0.85rem 0 1.4rem;
   color: hsl(var(--muted-foreground));
   line-height: 1.65;

@@ -1,15 +1,12 @@
-import { lazy, Suspense, useEffect, useState } from "react";
-import { asset, profile } from "../data";
+import { useEffect, useState } from "react";
+import { profile } from "../data";
 import { SectionId } from "../components/NavBar";
 
-const Scene = lazy(() => import("../Scene"));
-
 interface HomePageProps {
-  theme: "light" | "dark";
   onNavigate: (section: SectionId) => void;
 }
 
-export function HomePage({ theme, onNavigate }: HomePageProps) {
+export function HomePage({ onNavigate }: HomePageProps) {
   const [roleIndex, setRoleIndex] = useState(0);
   const [typedText, setTypedText] = useState(profile.roles[0]);
   const [deleting, setDeleting] = useState(false);
@@ -51,17 +48,6 @@ export function HomePage({ theme, onNavigate }: HomePageProps) {
 
   return (
     <section id="home" className="hero-section" aria-label="Introduction">
-      <div className="hero-watermark" aria-hidden="true">
-        <img
-          src={asset(
-            theme === "light" ? "namelogo-light.svg" : "namelogo-dark.svg"
-          )}
-          alt=""
-          width={440}
-          height={372}
-        />
-      </div>
-
       <div className="hero-grid">
         <div className="hero-foreground">
           <div className="hero-intro">
@@ -136,19 +122,6 @@ export function HomePage({ theme, onNavigate }: HomePageProps) {
           </div>
         </div>
 
-        <Suspense
-          fallback={
-            <div className="hero-3d-stage" aria-hidden="true">
-              <div className="hero-3d-badge">
-                <span className="hero-3d-dot" />
-                <span>LOADING 3D STAGE…</span>
-              </div>
-              <div className="hero-3d-canvas" />
-            </div>
-          }
-        >
-          <Scene theme={theme} />
-        </Suspense>
       </div>
     </section>
   );

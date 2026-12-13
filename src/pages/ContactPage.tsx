@@ -132,15 +132,22 @@ export function ContactPage() {
 
     const data = new FormData(form);
     const firstName = String(data.get("firstname") || "").trim();
+    const lastName = String(data.get("lastname") || "").trim();
+    const senderEmail = String(data.get("email") || "").trim();
+    const message = String(data.get("message") || "").trim();
+    const subject = "Portfolio contact form message";
+    const body = [
+      `Name: ${firstName} ${lastName}`,
+      `Email: ${senderEmail}`,
+      "",
+      message,
+    ].join("\n");
+    const mailto = new URLSearchParams({ subject, body });
+
     setSentNotice(
-      `Thanks ${firstName || "there"}! Your message has been prepared—feel free to connect with me directly on GitHub as well.`
+      "Your email app should open with the message ready. Review and send it there."
     );
-    form.reset();
-    form.querySelectorAll<HTMLElement>("input, textarea").forEach((el) => {
-      el.setAttribute("aria-invalid", "false");
-      el.classList.remove("user-invalid-fallback");
-      el.removeAttribute("aria-describedby");
-    });
+    window.location.href = `mailto:${profile.email}?${mailto.toString()}`;
   };
 
   return (
@@ -290,7 +297,8 @@ export function ContactPage() {
 
               {sentNotice && (
                 <p className="submit-status" role="status">
-                  {sentNotice}
+                  {sentNotice} If it doesn&apos;t open, email{" "}
+                  <a href={`mailto:${profile.email}`}>{profile.email}</a>.
                 </p>
               )}
             </form>
