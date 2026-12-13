@@ -6,6 +6,7 @@ import { SocialRail } from "./components/SocialRail";
 import { asset, profile } from "./data";
 import { AboutPage } from "./pages/AboutPage";
 import { ContactPage } from "./pages/ContactPage";
+import { CapabilitiesPage } from "./pages/CapabilitiesPage";
 import { HomePage } from "./pages/HomePage";
 import { ProjectsPage } from "./pages/ProjectsPage";
 
@@ -21,7 +22,13 @@ function resolveScheme(): "light" | "dark" {
     : "light";
 }
 
-const SECTION_IDS: SectionId[] = ["home", "about", "projects", "contact"];
+const SECTION_IDS: SectionId[] = [
+  "home",
+  "capabilities",
+  "about",
+  "projects",
+  "contact",
+];
 
 function App() {
   const [activeSection, setActiveSection] = useState<SectionId>("home");
@@ -159,6 +166,9 @@ function App() {
 
   return (
     <>
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
       <div
         ref={progressRef}
         className="scroll-progress-bar"
@@ -172,8 +182,9 @@ function App() {
         theme={theme}
         onToggleTheme={handleToggleTheme}
       />
-      <main className="main-shell">
+      <main id="main-content" className="main-shell">
         <HomePage theme={theme} onNavigate={handleNavigate} />
+        <CapabilitiesPage />
         <AboutPage />
         <ProjectsPage />
         <ContactPage />
@@ -181,7 +192,7 @@ function App() {
       <footer className="site-footer">
         <p>
           © {new Date().getFullYear()} {profile.name}. Crafted with React,
-          TypeScript &amp; Three.js.
+          TypeScript, Three.js &amp; modern web standards.
         </p>
       </footer>
       <SocialRail onNavigate={handleNavigate} />

@@ -145,7 +145,7 @@ export function ContactPage() {
 
   return (
     <section id="contact" className="page-section" aria-label="Get in Touch">
-      <p className="section-kicker">03 · Let&apos;s Collaborate</p>
+      <p className="section-kicker">04 · Let&apos;s Collaborate</p>
       <div className="section-header-row">
         <h2 className="title-text">Get in Touch</h2>
       </div>

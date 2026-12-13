@@ -84,10 +84,18 @@ export function HomePage({ theme, onNavigate }: HomePageProps) {
             </div>
 
             <p className="hero-summary">
-              Crafting fast, thoughtful web applications, cross-platform mobile
-              experiences, and interactive data dashboards with modern
-              JavaScript, TypeScript, React, and Flutter.
+              I turn ambitious ideas into focused product experiences: fast
+              web applications, cross-platform mobile products, and data-rich
+              interfaces that are built to evolve.
             </p>
+
+            <div className="hero-signal-line">
+              <span>
+                <span className="hero-signal-line__dot" aria-hidden="true" />
+                Building for the next web
+              </span>
+              <span>React · TypeScript · AI-ready</span>
+            </div>
           </div>
 
           <div className="hero-actions">

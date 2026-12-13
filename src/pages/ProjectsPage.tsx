@@ -91,13 +91,60 @@ export function ProjectsPage() {
   }, []);
 
   const activeProject = filteredProjects[activeIndex] ?? filteredProjects[0];
+  const featuredProject = projects[0];
 
   return (
     <section id="projects" className="page-section" aria-label="My Works">
-      <p className="section-kicker">02 · Selected Work</p>
+      <p className="section-kicker">03 · Selected Work</p>
       <div className="section-header-row">
         <h2 className="title-text">My Works</h2>
       </div>
+
+      <article className="featured-project">
+        <div className="featured-project__media">
+          <img
+            src={featuredProject.image}
+            alt={`${featuredProject.title} preview`}
+            width={900}
+            height={600}
+            loading="lazy"
+          />
+          <span className="featured-project__index">Featured / 01</span>
+        </div>
+        <div className="featured-project__body">
+          <p className="featured-project__eyebrow">
+            {featuredProject.subtitle}
+          </p>
+          <h3>{featuredProject.title}</h3>
+          <p className="featured-project__description">
+            {featuredProject.description}
+          </p>
+          <div className="featured-project__highlights">
+            {(featuredProject.highlights || featuredProject.techStack.slice(0, 3)).map(
+              (highlight) => (
+                <span key={highlight}>{highlight}</span>
+              )
+            )}
+          </div>
+          <div className="featured-project__actions">
+            <button
+              type="button"
+              className="project-detail-btn"
+              onClick={() => setModalProject(featuredProject)}
+            >
+              Open case study
+            </button>
+            <a
+              className="featured-project__link"
+              href={featuredProject.links[0]?.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View source ↗
+            </a>
+          </div>
+        </div>
+      </article>
 
       <div className="projects-controls">
         <div className="filter-pills" role="group" aria-label="Filter projects by category">

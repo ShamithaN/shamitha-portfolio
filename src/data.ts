@@ -29,6 +29,7 @@ export interface ProjectItem {
   image: string;
   techStack: string[];
   links: ProjectLink[];
+  highlights?: string[];
 }
 
 export interface TimelineEntry {
@@ -41,6 +42,27 @@ export interface TimelineEntry {
   badgeText: string;
 }
 
+export interface CapabilityItem {
+  id: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  tags: string[];
+}
+
+export interface FutureStackItem {
+  name: string;
+  category: string;
+  description: string;
+  status: "Building with" | "Exploring next";
+}
+
+export interface ProcessStep {
+  number: string;
+  title: string;
+  description: string;
+}
+
 const base = import.meta.env.BASE_URL;
 export const asset = (path: string) =>
   `${base}${path.startsWith("/") ? path.slice(1) : path}`;
@@ -48,12 +70,117 @@ export const asset = (path: string) =>
 export const profile = {
   name: "Shamitha Nimantha",
   shortName: "SN",
-  roles: ["Software Engineer", "Mobile & Web Developer", "Problem Solver"],
-  availability: "Available for hire",
+  roles: [
+    "Software Engineer",
+    "Product UI Engineer",
+    "AI-ready Full-Stack Builder",
+  ],
+  availability: "Open to product collaborations",
   location: "Sri Lanka",
   github: "https://github.com/ShamithaN",
-  bio: "I am a Software Engineer from Sri Lanka passionate about building clean, thoughtful web and mobile applications. I enjoy working with TypeScript, React, React Native, Expo, Redux Toolkit, and data-driven dashboards—moving smoothly between UI craft and solid architecture while always eager to take on new challenges.",
+  bio: "I am a Software Engineer from Sri Lanka focused on building clear, useful digital products. I move between product interface design, cross-platform mobile development, data-rich dashboards, and the architecture that keeps them fast, accessible, and ready to grow.",
 };
+
+export const capabilities: CapabilityItem[] = [
+  {
+    id: "product-interfaces",
+    eyebrow: "01 / Product interfaces",
+    title: "Interfaces that make complex work feel simple.",
+    description:
+      "Responsive product surfaces, design systems, and interaction details that give teams a clear, confident way to work.",
+    tags: ["React", "TypeScript", "Design systems"],
+  },
+  {
+    id: "mobile-products",
+    eyebrow: "02 / Mobile products",
+    title: "One thoughtful experience across every screen.",
+    description:
+      "Cross-platform mobile flows with reliable state, offline-friendly thinking, and polished states from first tap to release.",
+    tags: ["React Native", "Expo", "Flutter"],
+  },
+  {
+    id: "data-ai",
+    eyebrow: "03 / Data & AI",
+    title: "Useful intelligence, not noisy dashboards.",
+    description:
+      "Explorable analytics and AI-ready experiences that turn models, metrics, and messy data into decisions people can trust.",
+    tags: ["Python", "ML workflows", "Data visualization"],
+  },
+  {
+    id: "interactive-web",
+    eyebrow: "04 / Interactive web",
+    title: "Motion and 3D with a reason to exist.",
+    description:
+      "Fast, memorable web experiences using purposeful animation, progressive enhancement, and lightweight interactive storytelling.",
+    tags: ["Three.js", "Vite", "Web standards"],
+  },
+];
+
+export const futureStack: FutureStackItem[] = [
+  {
+    name: "Next.js",
+    category: "Web foundation",
+    description: "App Router, server components, and production-ready delivery.",
+    status: "Exploring next",
+  },
+  {
+    name: "AI product patterns",
+    category: "Intelligent UX",
+    description: "Human-in-the-loop interfaces, streaming states, and responsible AI flows.",
+    status: "Exploring next",
+  },
+  {
+    name: "Supabase",
+    category: "Data platform",
+    description: "Secure auth, realtime data, and fast prototypes that can become products.",
+    status: "Exploring next",
+  },
+  {
+    name: "Playwright",
+    category: "Quality systems",
+    description: "Browser-level confidence for the journeys that matter most.",
+    status: "Building with",
+  },
+  {
+    name: "Docker",
+    category: "Delivery",
+    description: "Repeatable environments and clean handoffs from local build to deployment.",
+    status: "Exploring next",
+  },
+  {
+    name: "Accessibility",
+    category: "Product quality",
+    description: "Keyboard-first, readable, inclusive experiences by default.",
+    status: "Building with",
+  },
+];
+
+export const processSteps: ProcessStep[] = [
+  {
+    number: "01",
+    title: "Align",
+    description:
+      "Clarify the audience, the outcome, and the constraints before choosing the stack.",
+  },
+  {
+    number: "02",
+    title: "Shape",
+    description:
+      "Turn rough ideas into a clear flow, a useful interface, and a system the team can extend.",
+  },
+  {
+    number: "03",
+    title: "Build",
+    description:
+      "Ship in focused increments with accessible UI, reliable states, and decisions that stay visible.",
+  },
+  {
+    number: "04",
+    title: "Evolve",
+    description:
+      "Measure what matters, learn from real use, and keep improving the product after launch.",
+  },
+];
 
 export const socialLinks = [
   {
@@ -181,6 +308,11 @@ export const projects: ProjectItem[] = [
       "TypeScript",
       "TMDB API",
       "AsyncStorage",
+    ],
+    highlights: [
+      "Cross-platform social experience",
+      "Fast search and saved discovery",
+      "Reusable state and validation flows",
     ],
     links: [
       {

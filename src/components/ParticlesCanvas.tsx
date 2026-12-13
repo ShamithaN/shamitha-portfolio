@@ -80,7 +80,7 @@ export function ParticlesCanvas({ theme }: ParticlesCanvasProps) {
 
     const drawFrame = () => {
       ctx.clearRect(0, 0, width, height);
-      const color = themeRef.current === "dark" ? "197, 224, 46" : "5, 58, 107";
+      const color = themeRef.current === "dark" ? "125, 211, 252" : "11, 42, 91";
 
       for (const p of particles) {
         if (!prefersReducedMotion) {

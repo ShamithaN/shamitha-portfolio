@@ -111,7 +111,7 @@ export function AboutPage() {
       className="page-section"
       aria-label="About Shamitha Nimantha"
     >
-      <p className="section-kicker">01 · Profile &amp; Stack</p>
+      <p className="section-kicker">02 · Profile &amp; Stack</p>
       <div className="section-header-row">
         <h2 className="title-text">About Me</h2>
       </div>
@@ -124,7 +124,7 @@ export function AboutPage() {
                 <path
                   d="M50 2 A48 48 0 0 1 98 50"
                   fill="none"
-                  stroke="#c5e02e"
+                  stroke="#0b2a5b"
                   strokeWidth="4"
                   strokeLinecap="round"
                 />
@@ -135,7 +135,7 @@ export function AboutPage() {
                 <path
                   d="M50 98 A48 48 0 0 1 2 50"
                   fill="none"
-                  stroke="#05396a"
+                  stroke="#7dd3fc"
                   strokeWidth="4"
                   strokeLinecap="round"
                 />

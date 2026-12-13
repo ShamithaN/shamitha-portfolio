@@ -2,7 +2,12 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { asset, profile, socialLinks } from "../data";
 
-export type SectionId = "home" | "about" | "projects" | "contact";
+export type SectionId =
+  | "home"
+  | "capabilities"
+  | "about"
+  | "projects"
+  | "contact";
 
 interface NavBarProps {
   activeSection: SectionId;
@@ -13,6 +18,7 @@ interface NavBarProps {
 
 const NAV_ITEMS: { id: SectionId; label: string }[] = [
   { id: "home", label: "Home" },
+  { id: "capabilities", label: "Capabilities" },
   { id: "about", label: "About" },
   { id: "projects", label: "Projects" },
   { id: "contact", label: "Contact" },
@@ -99,6 +105,7 @@ export function NavBar({
               >
                 <a
                   href={`#${item.id}`}
+                  aria-current={active ? "page" : undefined}
                   onClick={(e) => {
                     e.preventDefault();
                     handleLinkClick(item.id);
@@ -163,6 +170,7 @@ export function NavBar({
                 >
                   <a
                     href={`#${item.id}`}
+                    aria-current={active ? "page" : undefined}
                     onClick={(e) => {
                       e.preventDefault();
                       handleLinkClick(item.id);

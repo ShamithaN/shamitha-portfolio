@@ -14,9 +14,9 @@ function OrbitingShapes({ theme }: SceneProps) {
   const ringTwo = useRef<Mesh>(null);
   const satellite = useRef<Mesh>(null);
 
-  const primaryColor = theme === "dark" ? "#c5e02e" : "#05396a";
-  const secondaryColor = theme === "dark" ? "#23d143" : "#56a8e8";
-  const accentColor = theme === "dark" ? "#ff9d72" : "#0ea5e9";
+  const primaryColor = theme === "dark" ? "#7dd3fc" : "#0b2a5b";
+  const secondaryColor = theme === "dark" ? "#0b2a5b" : "#7dd3fc";
+  const accentColor = theme === "dark" ? "#0b2a5b" : "#7dd3fc";
 
   useFrame((state, delta) => {
     const t = state.clock.elapsedTime;
@@ -118,12 +118,12 @@ export default function Scene({ theme }: SceneProps) {
           <pointLight
             position={[3, 3, 4]}
             intensity={28}
-            color={theme === "dark" ? "#d3ff72" : "#7dd3fc"}
+            color={theme === "dark" ? "#7dd3fc" : "#0b2a5b"}
           />
           <pointLight
             position={[-3, -2, 3]}
             intensity={14}
-            color={theme === "dark" ? "#23d143" : "#05396a"}
+            color={theme === "dark" ? "#0b2a5b" : "#7dd3fc"}
           />
           <OrbitingShapes theme={theme} />
         </Canvas>
