@@ -1659,12 +1659,21 @@ html.dark .mobile-view-btn {
 }
 
 .tech-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   font-size: 0.76rem;
   font-weight: 600;
   color: #ffffff;
   background-color: hsl(var(--primary));
   padding: 0.22rem 0.68rem;
   border-radius: 9999px;
+}
+
+.tech-pill img {
+  width: 0.95rem;
+  height: 0.95rem;
+  object-fit: contain;
 }
 
 html.dark .tech-pill {

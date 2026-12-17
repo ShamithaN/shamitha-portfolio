@@ -1,8 +1,41 @@
 import { useEffect, useRef, useState } from "react";
-import { LayoutGrid, Layers, X } from "lucide-react";
-import { asset, ProjectDomain, ProjectItem, projects } from "../data";
+import { Code2, Database, LayoutGrid, Layers, X } from "lucide-react";
+import {
+  asset,
+  ProjectDomain,
+  ProjectItem,
+  projects,
+  skillGroups,
+} from "../data";
 
 const DOMAINS: ("All" | ProjectDomain)[] = ["All", "Mobile", "Web", "Data & ML"];
+
+const skillIcons = new Map(
+  skillGroups.flatMap((group) =>
+    group.items.map((item) => [item.name, item.icon] as const)
+  )
+);
+
+const projectTechAliases: Record<string, string> = {
+  "React Native": "React.js",
+  "TMDB API": "REST APIs",
+};
+
+function TechnologyPill({ tech }: { tech: string }) {
+  const icon = skillIcons.get(projectTechAliases[tech] ?? tech);
+  const FallbackIcon = tech === "AsyncStorage" ? Database : Code2;
+
+  return (
+    <span className="tech-pill">
+      {icon ? (
+        <img src={icon} alt="" aria-hidden="true" />
+      ) : (
+        <FallbackIcon size={15} aria-hidden="true" />
+      )}
+      {tech}
+    </span>
+  );
+}
 
 export function ProjectsPage() {
   const [domainFilter, setDomainFilter] = useState<"All" | ProjectDomain>("All");
@@ -216,9 +249,7 @@ export function ProjectsPage() {
 
                 <div className="tech-pill-list">
                   {project.techStack.map((tech) => (
-                    <span key={tech} className="tech-pill">
-                      {tech}
-                    </span>
+                    <TechnologyPill key={tech} tech={tech} />
                   ))}
                 </div>
 
@@ -356,9 +387,7 @@ export function ProjectsPage() {
               />
               <div className="tech-pill-list">
                 {activeProject.techStack.map((tech) => (
-                  <span key={tech} className="tech-pill">
-                    {tech}
-                  </span>
+                  <TechnologyPill key={tech} tech={tech} />
                 ))}
               </div>
             </div>
@@ -438,9 +467,7 @@ export function ProjectsPage() {
             </p>
             <div className="tech-pill-list" style={{ marginBottom: "1rem" }}>
               {modalProject.techStack.map((t) => (
-                <span key={t} className="tech-pill">
-                  {t}
-                </span>
+                <TechnologyPill key={t} tech={t} />
               ))}
             </div>
             <div
