@@ -95,6 +95,24 @@ function App() {
   }, []);
 
   useEffect(() => {
+    const navigateFromHash = () => {
+      const hash = window.location.hash.slice(1) as SectionId;
+      if (!SECTION_IDS.includes(hash)) return;
+
+      setActiveSection(hash);
+      requestAnimationFrame(() => {
+        document
+          .getElementById(hash)
+          ?.scrollIntoView({ behavior: "auto", block: "start" });
+      });
+    };
+
+    navigateFromHash();
+    window.addEventListener("hashchange", navigateFromHash);
+    return () => window.removeEventListener("hashchange", navigateFromHash);
+  }, []);
+
+  useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -158,6 +176,9 @@ function App() {
 
   const handleNavigate = (section: SectionId) => {
     setActiveSection(section);
+    if (window.location.hash !== `#${section}`) {
+      window.history.pushState(null, "", `#${section}`);
+    }
     const el = document.getElementById(section);
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
