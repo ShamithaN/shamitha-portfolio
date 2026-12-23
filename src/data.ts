@@ -72,15 +72,46 @@ export const profile = {
   shortName: "SN",
   roles: [
     "Software Engineer",
-    "Frontend & Mobile Developer",
-    "Product-focused Engineer",
+    "Frontend Engineer",
+    "Mobile Developer",
+    "Data Product Builder",
   ],
   availability: "Open to software engineering roles",
-  location: "Sri Lanka",
+  location: "Colombo, Sri Lanka · Remote",
   email: "shamithanimantha@gmail.com",
   github: "https://github.com/ShamithaN",
-  bio: "I’m a software engineer based in Sri Lanka, interested in building reliable digital products across web, mobile, and data. My work spans responsive React interfaces, cross-platform mobile apps, API-backed workflows, and analytics dashboards. I value clear architecture, accessible interactions, and maintainable code—and enjoy taking a feature from its first idea through implementation and refinement.",
+  bio: "I’m a software engineer based in Sri Lanka, focused on building reliable digital products across web, mobile, and data. My work spans responsive React interfaces, cross-platform mobile apps, API-backed workflows, and analytics dashboards. I care about clear architecture, accessible interactions, and maintainable code—and enjoy taking a feature from its first idea through implementation and refinement.",
 };
+
+export const proofPoints = [
+  { value: "04", label: "Selected projects" },
+  { value: "03", label: "Product disciplines" },
+  { value: "100%", label: "Curiosity in the build" },
+];
+
+export const serviceCards = [
+  {
+    number: "01",
+    title: "Frontend engineering",
+    description:
+      "Responsive React and TypeScript interfaces with reusable components, clear states, and accessible interactions.",
+    tags: ["React", "TypeScript", "UI systems"],
+  },
+  {
+    number: "02",
+    title: "Mobile product delivery",
+    description:
+      "Cross-platform mobile experiences with thoughtful navigation, form flows, persistence, and reliable feedback.",
+    tags: ["React Native", "Expo", "Flutter"],
+  },
+  {
+    number: "03",
+    title: "Data-rich experiences",
+    description:
+      "Dashboards and analytics workflows that turn complex data into decisions people can understand and trust.",
+    tags: ["Python", "ML workflows", "Visualization"],
+  },
+];
 
 export const capabilities: CapabilityItem[] = [
   {
@@ -189,30 +220,6 @@ export const socialLinks = [
     name: "GitHub",
     icon: asset("icons/github.svg"),
     href: "https://github.com/ShamithaN",
-  },
-  {
-    id: "linkedin",
-    name: "LinkedIn",
-    icon: asset("icons/linkedin2.svg"),
-    href: "https://www.linkedin.com/",
-  },
-  {
-    id: "medium",
-    name: "Medium",
-    icon: asset("icons/medium.svg"),
-    href: "https://medium.com/",
-  },
-  {
-    id: "fiverr",
-    name: "Fiverr",
-    icon: asset("icons/fiverr.svg"),
-    href: "https://www.fiverr.com/",
-  },
-  {
-    id: "hackerrank",
-    name: "HackerRank",
-    icon: asset("icons/hackerrank.svg"),
-    href: "https://www.hackerrank.com/",
   },
 ];
 

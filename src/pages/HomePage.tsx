@@ -1,6 +1,13 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, BarChart3, Code2, Smartphone } from "lucide-react";
-import { profile, projects } from "../data";
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  BarChart3,
+  Check,
+  Code2,
+  Smartphone,
+} from "lucide-react";
+import { profile, proofPoints, serviceCards } from "../data";
 import { SectionId } from "../components/NavBar";
 
 interface HomePageProps {
@@ -59,11 +66,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </span>
             </div>
 
-            <p className="hero-greeting">Hi, I&apos;m</p>
-            <h1 className="hero-name">{profile.name}</h1>
+            <p className="hero-greeting">Hi, I&apos;m {profile.name}.</p>
+            <h1 className="hero-name">
+              Software Engineer building digital products people can trust.
+            </h1>
 
             <div className="hero-role-row">
-              <p>I&apos;m a</p>
+              <p>Currently working as a</p>
               <p className="hero-role-typed">
                 {typedText}
                 <span className="typewriter-cursor" aria-hidden="true" />
@@ -71,9 +80,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </div>
 
             <p className="hero-summary">
-              I build dependable web, mobile, and data products—bringing ideas
-              from interface design through implementation with a focus on
-              clarity, accessibility, and maintainable code.
+              I turn product ideas into dependable web, mobile, and data
+              experiences—bringing interface design, implementation, and
+              refinement together in one thoughtful process.
             </p>
 
             <div className="hero-signal-line">
@@ -93,7 +102,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
             >
               <span className="offset-btn__shadow" aria-hidden="true" />
               <span className="offset-btn__face" aria-hidden="true" />
-              <span className="offset-btn__label">View selected work ↓</span>
+              <span className="offset-btn__label">View selected work</span>
+              <ArrowDownRight size={17} aria-hidden="true" />
             </button>
 
             <button
@@ -103,25 +113,18 @@ export function HomePage({ onNavigate }: HomePageProps) {
             >
               <span className="offset-btn__shadow" aria-hidden="true" />
               <span className="offset-btn__face" aria-hidden="true" />
-              <span className="offset-btn__label">Contact me →</span>
+              <span className="offset-btn__label">Start a conversation</span>
+              <ArrowUpRight size={17} aria-hidden="true" />
             </button>
           </div>
 
-          <div className="hero-bento-strip">
-            <div className="bento-stat">
-              <span className="bento-stat__value">
-                {String(projects.length).padStart(2, "0")}
-              </span>
-              <span className="bento-stat__label">Selected projects</span>
-            </div>
-            <div className="bento-stat">
-              <span className="bento-stat__value">Web + Mobile</span>
-              <span className="bento-stat__label">React · Expo · Flutter</span>
-            </div>
-            <div className="bento-stat">
-              <span className="bento-stat__value">Data + UI</span>
-              <span className="bento-stat__label">Analytics · Interfaces</span>
-            </div>
+          <div className="hero-proof-strip" aria-label="Portfolio highlights">
+            {proofPoints.map((point) => (
+              <div className="hero-proof-point" key={point.label}>
+                <span className="hero-proof-point__value">{point.value}</span>
+                <span className="hero-proof-point__label">{point.label}</span>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -134,11 +137,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <span className="hero-profile-card__index">01 / 04</span>
           </div>
 
-          <p className="hero-profile-card__eyebrow">How I build</p>
-          <h2>Thoughtful software, from interface to implementation.</h2>
+          <p className="hero-profile-card__eyebrow">Engineering profile</p>
+          <h2>Clear thinking. Useful interfaces. Solid delivery.</h2>
           <p className="hero-profile-card__summary">
-            A practical blend of product thinking, solid engineering
-            foundations, and care for the details people use every day.
+            A practical blend of product thinking, technical foundations, and
+            care for the details people use every day.
           </p>
 
           <div className="hero-profile-card__focus">
@@ -166,6 +169,34 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </a>
           </div>
         </aside>
+      </div>
+
+      <div className="hero-services" aria-label="What I can help with">
+        <div className="hero-services__intro">
+          <p className="section-kicker">A practical skill set</p>
+          <h2>From first screen to shipped product.</h2>
+          <p>
+            The right level of craft for early product work, internal tools,
+            and experiences that need to feel dependable from day one.
+          </p>
+        </div>
+        <div className="hero-services__grid">
+          {serviceCards.map((card) => (
+            <article className="hero-service-card" key={card.number}>
+              <span className="hero-service-card__number">{card.number}</span>
+              <h3>{card.title}</h3>
+              <p>{card.description}</p>
+              <div className="hero-service-card__tags">
+                {card.tags.map((tag) => (
+                  <span key={tag}>
+                    <Check size={13} aria-hidden="true" />
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

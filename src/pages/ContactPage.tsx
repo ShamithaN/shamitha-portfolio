@@ -1,5 +1,5 @@
 import { FormEvent, MouseEvent, useEffect, useRef, useState } from "react";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy, Mail } from "lucide-react";
 import { profile, socialLinks } from "../data";
 
 function SpotlightField({ children }: { children: React.ReactNode }) {
@@ -172,6 +172,10 @@ export function ContactPage() {
           </p>
 
           <div className="contact-chips">
+            <a href={`mailto:${profile.email}`} className="contact-chip">
+              <Mail size={18} aria-hidden="true" />
+              <span>Email me</span>
+            </a>
             {socialLinks.map((item) => (
               <a
                 key={item.id}

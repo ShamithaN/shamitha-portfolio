@@ -127,10 +127,20 @@ export function ProjectsPage() {
   const featuredProject = projects[0];
 
   return (
-    <section id="projects" className="page-section" aria-label="My Works">
-      <p className="section-kicker">03 · Selected Work</p>
+    <section
+      id="projects"
+      className="page-section"
+      aria-label="Selected software engineering projects"
+    >
+      <p className="section-kicker">03 · Selected work</p>
       <div className="section-header-row">
-        <h2 className="title-text">My Works</h2>
+        <div>
+          <h2 className="title-text">Selected projects</h2>
+          <p className="section-lead">
+            A mix of mobile products, operational platforms, and data
+            experiences built to make a real workflow clearer.
+          </p>
+        </div>
       </div>
 
       <article className="featured-project">

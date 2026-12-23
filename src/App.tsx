@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CurtainTransition } from "./components/CurtainTransition";
 import { NavBar, SectionId } from "./components/NavBar";
-import { VantaNetworkBackground } from "./components/VantaNetworkBackground";
 import { SocialRail } from "./components/SocialRail";
 import { asset, profile } from "./data";
 import { AboutPage } from "./pages/AboutPage";
@@ -195,7 +194,7 @@ function App() {
         className="scroll-progress-bar"
         aria-hidden="true"
       />
-      <VantaNetworkBackground theme={theme} />
+      <div className="ambient-backdrop" aria-hidden="true" />
       <CurtainTransition transitionKey="one-page" />
       <NavBar
         activeSection={activeSection}
