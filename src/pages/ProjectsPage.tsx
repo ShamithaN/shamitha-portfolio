@@ -247,6 +247,14 @@ export function ProjectsPage() {
 
                 <p className="project-entry__desc">{project.description}</p>
 
+                {project.highlights && (
+                  <ul className="project-entry__highlights">
+                    {project.highlights.slice(0, 3).map((highlight) => (
+                      <li key={highlight}>{highlight}</li>
+                    ))}
+                  </ul>
+                )}
+
                 <div className="tech-pill-list">
                   {project.techStack.map((tech) => (
                     <TechnologyPill key={tech} tech={tech} />
@@ -465,6 +473,13 @@ export function ProjectsPage() {
             >
               Role: {modalProject.role}
             </p>
+            {modalProject.highlights && (
+              <ul className="project-entry__highlights project-entry__highlights--dialog">
+                {modalProject.highlights.map((highlight) => (
+                  <li key={highlight}>{highlight}</li>
+                ))}
+              </ul>
+            )}
             <div className="tech-pill-list" style={{ marginBottom: "1rem" }}>
               {modalProject.techStack.map((t) => (
                 <TechnologyPill key={t} tech={t} />

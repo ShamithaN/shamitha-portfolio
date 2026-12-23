@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { profile } from "../data";
+import { ArrowUpRight, BarChart3, Code2, Smartphone } from "lucide-react";
+import { profile, projects } from "../data";
 import { SectionId } from "../components/NavBar";
 
 interface HomePageProps {
@@ -70,17 +71,17 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </div>
 
             <p className="hero-summary">
-              I turn ambitious ideas into focused product experiences: fast
-              web applications, cross-platform mobile products, and data-rich
-              interfaces that are built to evolve.
+              I build dependable web, mobile, and data products—bringing ideas
+              from interface design through implementation with a focus on
+              clarity, accessibility, and maintainable code.
             </p>
 
             <div className="hero-signal-line">
               <span>
                 <span className="hero-signal-line__dot" aria-hidden="true" />
-                Building for the next web
+                Product-minded engineering
               </span>
-              <span>React · TypeScript · AI-ready</span>
+              <span>React · TypeScript · React Native</span>
             </div>
           </div>
 
@@ -92,7 +93,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             >
               <span className="offset-btn__shadow" aria-hidden="true" />
               <span className="offset-btn__face" aria-hidden="true" />
-              <span className="offset-btn__label">Explore Works ↓</span>
+              <span className="offset-btn__label">View selected work ↓</span>
             </button>
 
             <button
@@ -102,26 +103,69 @@ export function HomePage({ onNavigate }: HomePageProps) {
             >
               <span className="offset-btn__shadow" aria-hidden="true" />
               <span className="offset-btn__face" aria-hidden="true" />
-              <span className="offset-btn__label">Let&apos;s Talk →</span>
+              <span className="offset-btn__label">Contact me →</span>
             </button>
           </div>
 
           <div className="hero-bento-strip">
             <div className="bento-stat">
-              <span className="bento-stat__value">4+</span>
-              <span className="bento-stat__label">Shipped Projects</span>
+              <span className="bento-stat__value">
+                {String(projects.length).padStart(2, "0")}
+              </span>
+              <span className="bento-stat__label">Selected projects</span>
             </div>
             <div className="bento-stat">
-              <span className="bento-stat__value">Web &amp; Mobile</span>
-              <span className="bento-stat__label">React · RN · Flutter</span>
+              <span className="bento-stat__value">Web + Mobile</span>
+              <span className="bento-stat__label">React · Expo · Flutter</span>
             </div>
             <div className="bento-stat">
-              <span className="bento-stat__value">Data &amp; 3D</span>
-              <span className="bento-stat__label">ML · Three.js</span>
+              <span className="bento-stat__value">Data + UI</span>
+              <span className="bento-stat__label">Analytics · Interfaces</span>
             </div>
           </div>
         </div>
 
+        <aside className="hero-profile-card" aria-label="Engineering profile">
+          <div className="hero-profile-card__topline">
+            <span>
+              <span className="hero-profile-card__status" aria-hidden="true" />
+              Engineering profile
+            </span>
+            <span className="hero-profile-card__index">01 / 04</span>
+          </div>
+
+          <p className="hero-profile-card__eyebrow">How I build</p>
+          <h2>Thoughtful software, from interface to implementation.</h2>
+          <p className="hero-profile-card__summary">
+            A practical blend of product thinking, solid engineering
+            foundations, and care for the details people use every day.
+          </p>
+
+          <div className="hero-profile-card__focus">
+            <div>
+              <Code2 size={18} aria-hidden="true" />
+              <span>Web engineering</span>
+              <strong>React · TypeScript</strong>
+            </div>
+            <div>
+              <Smartphone size={18} aria-hidden="true" />
+              <span>Mobile products</span>
+              <strong>Expo · Flutter</strong>
+            </div>
+            <div>
+              <BarChart3 size={18} aria-hidden="true" />
+              <span>Data experiences</span>
+              <strong>Python · Analytics</strong>
+            </div>
+          </div>
+
+          <div className="hero-profile-card__footer">
+            <span>{profile.location}</span>
+            <a href={profile.github} target="_blank" rel="noopener noreferrer">
+              GitHub <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          </div>
+        </aside>
       </div>
     </section>
   );

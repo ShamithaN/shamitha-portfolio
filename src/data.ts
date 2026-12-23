@@ -72,14 +72,14 @@ export const profile = {
   shortName: "SN",
   roles: [
     "Software Engineer",
-    "Product UI Engineer",
-    "AI-ready Full-Stack Builder",
+    "Frontend & Mobile Developer",
+    "Product-focused Engineer",
   ],
-  availability: "Open to product collaborations",
+  availability: "Open to software engineering roles",
   location: "Sri Lanka",
   email: "shamithanimantha@gmail.com",
   github: "https://github.com/ShamithaN",
-  bio: "I am a Software Engineer from Sri Lanka focused on building clear, useful digital products. I move between product interface design, cross-platform mobile development, data-rich dashboards, and the architecture that keeps them fast, accessible, and ready to grow.",
+  bio: "I’m a software engineer based in Sri Lanka, interested in building reliable digital products across web, mobile, and data. My work spans responsive React interfaces, cross-platform mobile apps, API-backed workflows, and analytics dashboards. I value clear architecture, accessible interactions, and maintainable code—and enjoy taking a feature from its first idea through implementation and refinement.",
 };
 
 export const capabilities: CapabilityItem[] = [
@@ -88,7 +88,7 @@ export const capabilities: CapabilityItem[] = [
     eyebrow: "01 / Product interfaces",
     title: "Interfaces that make complex work feel simple.",
     description:
-      "Responsive product surfaces, design systems, and interaction details that give teams a clear, confident way to work.",
+      "Build responsive interfaces with clear navigation, useful feedback, and reusable patterns that make everyday workflows easier to understand.",
     tags: ["React", "TypeScript", "Design systems"],
   },
   {
@@ -96,7 +96,7 @@ export const capabilities: CapabilityItem[] = [
     eyebrow: "02 / Mobile products",
     title: "One thoughtful experience across every screen.",
     description:
-      "Cross-platform mobile flows with reliable state, offline-friendly thinking, and polished states from first tap to release.",
+      "Create cross-platform mobile experiences with considered screen flows, predictable state, form validation, and polished loading and empty states.",
     tags: ["React Native", "Expo", "Flutter"],
   },
   {
@@ -104,7 +104,7 @@ export const capabilities: CapabilityItem[] = [
     eyebrow: "03 / Data & AI",
     title: "Useful intelligence, not noisy dashboards.",
     description:
-      "Explorable analytics and AI-ready experiences that turn models, metrics, and messy data into decisions people can trust.",
+      "Present model comparisons, market trends, and data-backed estimates in interfaces that help people explore information with context.",
     tags: ["Python", "ML workflows", "Data visualization"],
   },
   {
@@ -112,7 +112,7 @@ export const capabilities: CapabilityItem[] = [
     eyebrow: "04 / Interactive web",
     title: "Motion and 3D with a reason to exist.",
     description:
-      "Fast, memorable web experiences using purposeful animation, progressive enhancement, and lightweight interactive storytelling.",
+      "Use motion and interactive visuals to support the content—not compete with it—while keeping experiences responsive and accessible.",
     tags: ["Three.js", "Vite", "Web standards"],
   },
 ];
@@ -322,7 +322,7 @@ export const projects: ProjectItem[] = [
     domain: "Mobile",
     duration: "Nov 2025",
     description:
-      "MeowLens is a cross-platform social media mobile app for discovering, sharing, and saving movies. Built with Expo Router, Redux Toolkit, AsyncStorage, Yup validation, and The Movie Database (TMDB) API, it features user authentication, real-time search, pull-to-refresh feeds, rich movie detail views, and saved favorites.",
+      "MeowLens is a cross-platform movie discovery and sharing app. It combines TMDB search and detail pages with authentication, saved favorites, pull-to-refresh feeds, and validated forms. Expo Router, Redux Toolkit, and AsyncStorage organize navigation and persistent app state.",
     role: "Mobile & Frontend Developer",
     image: asset("projects/movie-share.jpg"),
     techStack: [
@@ -334,9 +334,9 @@ export const projects: ProjectItem[] = [
       "AsyncStorage",
     ],
     highlights: [
-      "Cross-platform social experience",
-      "Fast search and saved discovery",
-      "Reusable state and validation flows",
+      "Movie search and detailed discovery flows",
+      "Saved favorites and persistent app state",
+      "Validated forms and refreshable feeds",
     ],
     links: [
       {
@@ -354,10 +354,15 @@ export const projects: ProjectItem[] = [
     domain: "Data & ML",
     duration: "Nov 2026",
     description:
-      "An ensemble-powered interactive dashboard exploring vehicle market pricing and valuation insights in Sri Lanka. Designed to compare predictive models, surface pricing trends across brands and years, and make data-driven vehicle estimates intuitive to explore.",
+      "An interactive dashboard for exploring vehicle-market pricing and valuation in Sri Lanka. The experience brings ensemble model comparisons, brand and year trends, and vehicle estimates into one data-focused interface.",
     role: "Full-Stack & Data Developer",
     image: asset("projects/vehicle-dashboard.jpg"),
     techStack: ["Ensemble Models", "Data Visualization", "Python", "Dashboard UI"],
+    highlights: [
+      "Compare ensemble model estimates",
+      "Explore pricing by brand and year",
+      "Present vehicle valuations in context",
+    ],
     links: [
       {
         id: "vehicle-gh",
@@ -374,10 +379,15 @@ export const projects: ProjectItem[] = [
     domain: "Mobile",
     duration: "Jan 2026",
     description:
-      "A mobile workforce and shift management application built with Flutter for streamlined shift scheduling, status tracking, and user acceptance testing across mobile devices.",
+      "A Flutter workforce app centered on shift scheduling and status tracking. The project includes mobile interface implementation and user acceptance testing across devices.",
     role: "Mobile Developer",
     image: asset("projects/shiftsmart.jpg"),
     techStack: ["Flutter", "Dart", "Mobile UI", "UAT"],
+    highlights: [
+      "Shift scheduling and status flows",
+      "Flutter mobile implementation",
+      "Cross-device user acceptance testing",
+    ],
     links: [
       {
         id: "shiftsmart-gh",
@@ -394,10 +404,15 @@ export const projects: ProjectItem[] = [
     domain: "Web",
     duration: "Oct 2025",
     description:
-      "A Management Information Systems web project crafted with JavaScript, TypeScript, and CSS, structuring operational records, reporting tables, and clean responsive navigation.",
+      "A Management Information Systems web platform for organizing operational records and reporting views. Built with JavaScript, TypeScript, and CSS, with a focus on clear information structure and responsive navigation.",
     role: "Frontend Developer",
     image: asset("projects/mis-assignment.jpg"),
     techStack: ["JavaScript", "TypeScript", "CSS", "Responsive UI"],
+    highlights: [
+      "Structured operational records",
+      "Reporting-focused views",
+      "Responsive navigation and layout",
+    ],
     links: [
       {
         id: "mis-gh",

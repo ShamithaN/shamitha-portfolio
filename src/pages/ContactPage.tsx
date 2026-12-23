@@ -166,9 +166,9 @@ export function ContactPage() {
             </span>
           </div>
           <p className="contact-copy">
-            I&apos;m actively open to Software Engineer, Full Stack Developer,
-            Frontend, and Mobile App Developer opportunities. Feel free to reach
-            out through the form or connect with my work on GitHub.
+            I&apos;m open to software engineering opportunities and thoughtful
+            product collaborations. If you&apos;re building for web, mobile, or
+            data, I&apos;d be glad to hear what your team is working on.
           </p>
 
           <div className="contact-chips">
@@ -199,8 +199,7 @@ export function ContactPage() {
           <div className="contact-card">
             <h3>Send me a message</h3>
             <p className="contact-card__sub">
-              Feel free to reach out for collaborations, projects, or just to
-              say hello!
+              Share a little about the role, project, or idea you have in mind.
             </p>
 
             <form
